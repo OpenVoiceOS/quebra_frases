@@ -3,9 +3,13 @@ def flatten(some_list, tuples=True):
     # or any other item stays whole at every depth
     nested = (list, tuple) if tuples else list
     flat = []
-    for item in some_list:
-        if isinstance(item, nested):
-            flat.extend(flatten(item, tuples))
-        else:
+    stack = [iter(some_list)]
+    while stack:
+        for item in stack[-1]:
+            if isinstance(item, nested):
+                stack.append(iter(item))
+                break
             flat.append(item)
+        else:
+            stack.pop()
     return flat

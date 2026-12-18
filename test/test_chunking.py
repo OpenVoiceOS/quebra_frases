@@ -317,6 +317,13 @@ class TestReportedDefects(unittest.TestCase):
         self.assertEqual(paragraph_tokenize("\nfirst\n\nsecond"),
                          ["first\n\n", "second"])
 
+    def test_flatten_handles_deep_nesting(self):
+        # 999 levels overwrote the interpreter's recursion limit
+        nested = ["a"]
+        for _ in range(5000):
+            nested = [nested]
+        self.assertEqual(flatten(nested), ["a"])
+
     def test_empty_span_at_end_of_string_keeps_its_length(self):
         # the trailing run of two spaces was reported as one character
         self.assertEqual(get_empty_spans("hello  world  "),
