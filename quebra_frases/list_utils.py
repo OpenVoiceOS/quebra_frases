@@ -3,13 +3,19 @@ def flatten(some_list, tuples=True):
     # or any other item stays whole at every depth
     nested = (list, tuple) if tuples else list
     flat = []
-    stack = [iter(some_list)]
+    active = {id(some_list)}
+    stack = [(some_list, iter(some_list))]
     while stack:
-        for item in stack[-1]:
+        container, iterator = stack[-1]
+        for item in iterator:
             if isinstance(item, nested):
-                stack.append(iter(item))
+                if id(item) in active:
+                    raise ValueError("Cannot flatten a cyclic list")
+                active.add(id(item))
+                stack.append((item, iter(item)))
                 break
             flat.append(item)
         else:
+            active.remove(id(container))
             stack.pop()
     return flat

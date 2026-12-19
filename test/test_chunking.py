@@ -376,6 +376,15 @@ class TestTokenizerEdges(unittest.TestCase):
         self.assertEqual(text[0:2], "ab")
         self.assertEqual(char_indexed_empty_space_tokenize(text), [(0, "ab")])
 
+    def test_flatten_rejects_cycles(self):
+        items = []
+        items.append(items)
+        with self.assertRaises(ValueError):
+            flatten(items)
+
+        shared = ["a"]
+        self.assertEqual(flatten([shared, shared]), ["a", "a"])
+
     def test_flatten_keeps_a_string_beside_a_list(self):
         self.assertEqual(flatten(["ab", ["c"]]), ["ab", "c"])
         self.assertEqual(flatten(["ab", ("c", ["d"])]), ["ab", "c", "d"])
