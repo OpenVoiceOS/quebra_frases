@@ -8,9 +8,9 @@ from quebra_frases.list_utils import flatten
 def chunk(text, delimiters, strip=True):
     # a delimiter is a literal, not a pattern: "." or "+" would otherwise
     # match as a regex and split where no delimiter occurs
-    if delimiters:
-        pattern = f"({'|'.join(re.escape(d) for d in delimiters)})"
-        pts = re.split(pattern, text)
+    pattern = "|".join(re.escape(d) for d in (delimiters or ()) if d != "")
+    if pattern:
+        pts = re.split(f"({pattern})", text)
     else:
         # an empty pattern would match between every two characters
         pts = [text]

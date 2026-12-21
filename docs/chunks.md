@@ -41,12 +41,16 @@ A delimiter is a literal string, not a regular expression. The function escapes 
 
 ```
 
-With no delimiters, the text is one chunk.
+Empty strings in the delimiter list are ignored. With no remaining delimiters, the text is one chunk.
 
 ```python
 >>> from quebra_frases import chunk
 >>> chunk("ab", [])
 ['ab']
+>>> chunk("ab", ("",))
+['ab']
+>>> chunk("ab+cd", ["", "+"])
+['ab', '+', 'cd']
 
 ```
 

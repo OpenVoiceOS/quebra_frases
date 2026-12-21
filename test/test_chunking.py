@@ -376,3 +376,10 @@ class TestTokenizerEdges(unittest.TestCase):
     def test_chunk_with_no_delimiters_is_the_whole_text(self):
         self.assertEqual(chunk("ab", []), ["ab"])
         self.assertEqual(chunk("ab", [], strip=False), ["ab"])
+
+    def test_chunk_ignores_empty_delimiters(self):
+        self.assertEqual(chunk("ab", ("",)), ["ab"])
+        self.assertEqual(chunk(" ab ", ("", ""), strip=False), [" ab "])
+        self.assertEqual(chunk("ab+cd", ("", "+", "")), ["ab", "+", "cd"])
+        self.assertEqual(chunk("+ab+", iter(["", "+"]), strip=False),
+                         ["", "+", "ab", "+", ""])
