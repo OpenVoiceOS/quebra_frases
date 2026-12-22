@@ -1,4 +1,7 @@
 import unittest
+
+import pytest
+
 from quebra_frases import *
 
 
@@ -388,6 +391,13 @@ class TestTokenizerEdges(unittest.TestCase):
     def test_flatten_keeps_a_string_beside_a_list(self):
         self.assertEqual(flatten(["ab", ["c"]]), ["ab", "c"])
         self.assertEqual(flatten(["ab", ("c", ["d"])]), ["ab", "c", "d"])
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="quebra_frases#43")
+    def test_flatten_keeps_a_string_argument_whole(self):
+        # a string is one item at every level, the argument itself included
+        self.assertEqual(flatten("abc"), ["abc"])
+        self.assertEqual(flatten("abc", tuples=False), ["abc"])
+        self.assertEqual(flatten(""), [""])
 
     def test_chunk_with_no_delimiters_is_the_whole_text(self):
         self.assertEqual(chunk("ab", []), ["ab"])
