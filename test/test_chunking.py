@@ -389,6 +389,12 @@ class TestTokenizerEdges(unittest.TestCase):
         self.assertEqual(flatten(["ab", ["c"]]), ["ab", "c"])
         self.assertEqual(flatten(["ab", ("c", ["d"])]), ["ab", "c", "d"])
 
+    def test_flatten_keeps_a_string_argument_whole(self):
+        # a string is one item at every level, the argument itself included
+        self.assertEqual(flatten("abc"), ["abc"])
+        self.assertEqual(flatten("abc", tuples=False), ["abc"])
+        self.assertEqual(flatten(""), [""])
+
     def test_chunk_with_no_delimiters_is_the_whole_text(self):
         self.assertEqual(chunk("ab", []), ["ab"])
         self.assertEqual(chunk("ab", [], strip=False), ["ab"])
