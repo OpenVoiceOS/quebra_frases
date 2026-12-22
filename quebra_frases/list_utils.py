@@ -1,6 +1,8 @@
 def flatten(some_list, tuples=True):
     # only lists (and tuples, unless tuples=False) are expanded; a string
     # or any other item stays whole at every depth
+    if isinstance(some_list, str):
+        return [some_list]
     nested = (list, tuple) if tuples else list
     flat = []
     active = {id(some_list)}

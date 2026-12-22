@@ -1,7 +1,4 @@
 import unittest
-
-import pytest
-
 from quebra_frases import *
 
 
@@ -392,7 +389,6 @@ class TestTokenizerEdges(unittest.TestCase):
         self.assertEqual(flatten(["ab", ["c"]]), ["ab", "c"])
         self.assertEqual(flatten(["ab", ("c", ["d"])]), ["ab", "c", "d"])
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="quebra_frases#43")
     def test_flatten_keeps_a_string_argument_whole(self):
         # a string is one item at every level, the argument itself included
         self.assertEqual(flatten("abc"), ["abc"])

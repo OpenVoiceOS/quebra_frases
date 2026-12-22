@@ -74,7 +74,7 @@ This function is in `quebra_frases/list_utils.py`.
 | --- | --- | --- |
 | `flatten(some_list, tuples=True)` | a flat list | this page |
 
-`flatten` removes every level of nesting and returns a new list. It opens only lists, and tuples when `tuples=True`. A string, a number or any other item stays whole at every level. With `tuples=False`, a tuple stays whole, also when the list holds a nested list.
+`flatten` removes every level of nesting and returns a new list. It opens only lists, and tuples when `tuples=True`. A string, a number or any other item stays whole at every level. A string argument is one item, so the result is a list that holds only that string. With `tuples=False`, a tuple stays whole, also when the list holds a nested list.
 
 ```python
 >>> from quebra_frases import flatten
@@ -82,6 +82,8 @@ This function is in `quebra_frases/list_utils.py`.
 ['A', 'B', 'C', 'D', 'E', 'F']
 >>> flatten(["ab", ["c"]])
 ['ab', 'c']
+>>> flatten("ab")
+['ab']
 >>> flatten([1, [2]])
 [1, 2]
 >>> flatten([("A", "B")], tuples=False)
