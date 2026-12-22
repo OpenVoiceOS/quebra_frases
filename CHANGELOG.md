@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.3.8a11](https://github.com/OpenVoiceOS/quebra_frases/tree/0.3.8a11) (2026-12-22)
+
+[Full Changelog](https://github.com/OpenVoiceOS/quebra_frases/compare/0.3.8a10...0.3.8a11)
+
+**Closed issues:**
+
+- flatten: a list nested 999 levels deep raises RecursionError [\#44](https://github.com/OpenVoiceOS/quebra_frases/issues/44)
+
+**Merged pull requests:**
+
+- flatten: walk nested lists with an explicit stack [\#48](https://github.com/OpenVoiceOS/quebra_frases/pull/48) ([Beehtrix](https://github.com/Beehtrix))
+
 ## [0.3.8a10](https://github.com/OpenVoiceOS/quebra_frases/tree/0.3.8a10) (2026-12-21)
 
 [Full Changelog](https://github.com/OpenVoiceOS/quebra_frases/compare/0.3.8a9...0.3.8a10)
