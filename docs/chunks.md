@@ -12,7 +12,7 @@ This page explains the three functions that cut at delimiters you give: `chunk` 
 
 ## Cut a string: chunk
 
-`chunk(text, delimiters, strip=True)` cuts the text at each occurrence of a delimiter. The delimiters stay in the result as chunks of their own.
+`chunk(text, delimiters, strip=True)` cuts the text at each match of a delimiter. The delimiters stay in the result as chunks of their own.
 
 ```python
 >>> from quebra_frases import chunk
@@ -56,7 +56,7 @@ A delimiter matches anywhere in the text, also inside a word. At one position, t
 
 ## Locate the delimiters: find_spans
 
-`find_spans(text, samples)` returns a list of `(start, end, sample)`, one item for each occurrence of a sample string in the text. It cuts the text the same way as `chunk(text, samples, strip=False)`. Do not put an empty string in `samples`, because it can add spans of length zero.
+`find_spans(text, samples)` returns a list of `(start, end, sample)`, one item for each match of a sample string in the text. Matches do not overlap, and the first sample in the list that matches at a position wins. It cuts the text the same way as `chunk(text, samples, strip=False)`. Do not put an empty string in `samples`, because it can add spans of length zero.
 
 ## Cut a list: chunk_list
 

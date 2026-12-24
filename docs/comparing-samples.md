@@ -75,7 +75,7 @@ The `squash` argument works as it does for the token functions.
 
 ```
 
-The join puts one space between all tokens, punctuation included. The chunks are not slices of the samples.
+The join puts one space between all tokens, punctuation included. A chunk is therefore not always a slice of its sample.
 
 ---
 

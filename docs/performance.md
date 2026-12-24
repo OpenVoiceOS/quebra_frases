@@ -12,7 +12,7 @@ This page shows how the time of each splitter grows with the length of the text,
 
 ## Time grows with the length
 
-The figure times four splitters on texts of 1,000 to 1,000,000 characters. The text repeats a sentence with an abbreviation, a number, a time and a question.
+The figure times four splitters on texts of 1,000 to 1,000,000 characters. The text repeats one paragraph of three sentences. The paragraph holds abbreviations, a decimal number, a time, a question and an exclamation.
 
 ![Lines on a log-log scale of the median milliseconds for texts of 1,000 to 1,000,000 characters. At 1,000 characters: sentence 0.27, word 0.2, empty_space 0.057, paragraph 0.0075. At 1,000,000 characters: sentence 258, word 192, empty_space 83.4, paragraph 7.27.](figures/timing-by-length.svg)
 

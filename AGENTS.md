@@ -28,13 +28,13 @@ uv pip install --python .venv/bin/python --prerelease=allow -e '.[test]'
 
 `.github/workflows/build_tests.yml` runs the tests in `test/` with the `test` extra, on the Python versions that the file lists. `.github/workflows/license_check.yml` checks the licenses of the dependencies. The repository has no lint workflow.
 
-A merge into `dev` publishes an alpha (`release_workflow.yml`). A push to `master` publishes a stable release (`publish_stable.yml`).
+A merged pull request into `dev` publishes an alpha (`release_workflow.yml`), except when it changes only documentation pages and images. A push to `master` publishes a stable release (`publish_stable.yml`).
 
 ## Rules the tests enforce
 
-- Every character that is not whitespace is in exactly one word token (`TestWordTokenizeCoverage`, over every code point).
+- Every character that is not whitespace is in exactly one word token (`TestWordTokenizeCoverage`, over every code point except the surrogates).
 - The span functions return slices of the input, in order, with only whitespace between them (`test/test_span_invariants.py`).
-- `sentence_tokenize` removes only the whitespace between sentences (`test_join_lossless`, `test_chinese_split_is_lossless`).
+- `sentence_tokenize` removes only whitespace, between sentences or after the last one (`test_join_lossless`, `test_chinese_split_is_lossless`, `test_sentence_spans`).
 - A `chunk` delimiter is a literal string, not a pattern (`TestReportedDefects`).
 - `flatten` raises `ValueError` on a list that contains itself (`test_flatten_rejects_cycles`).
 - The letters in `_VOWELS` do not include the consonant letters that have a vowel name (`test_consonant_letters_with_vowel_names_are_not_vowels`).

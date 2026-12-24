@@ -80,7 +80,7 @@ Thai writes no space between words, and the tokenizer does not split a run of Th
 
 ## What a caller can rely on
 
-The test `TestWordTokenizeCoverage` checks these properties over a set of sentences in many scripts. It also checks the first and the third property over every Unicode code point.
+The test `TestWordTokenizeCoverage` checks these properties over a set of sentences in many scripts. It also checks the first and the third property over every Unicode code point except the surrogates.
 
 - Every character that is not whitespace is in exactly one token.
 - No token holds a whitespace character.

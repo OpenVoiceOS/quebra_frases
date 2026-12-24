@@ -75,7 +75,7 @@ To get the position of each token in the text, use `span_indexed_word_tokenize`.
 
 ## Step 6: Compare sample sentences
 
-`get_common_chunks` returns the word runs that every sample shares. `get_exclusive_chunks` returns the word runs that only one sample has. Both return a set, so the examples sort the result.
+`get_common_chunks` returns the runs of words that are all in every sample. The run itself can differ between samples when the word order differs. `get_exclusive_chunks` returns the runs of words that are each in only one sample. Both return a set, so the examples sort the result.
 
 ```python
 >>> from quebra_frases import get_common_chunks, get_exclusive_chunks
@@ -92,7 +92,7 @@ To get the position of each token in the text, use `span_indexed_word_tokenize`.
 
 ## Which split to use
 
-The functions form families. A family has a plain form, a form with `char_indexed_` in front that returns `(start, text)`, and a form with `span_indexed_` in front that returns `(start, end, text)`.
+The word, sentence, paragraph and whitespace functions form families. Each of these families has a plain form, a form with `char_indexed_` in front that returns `(start, text)`, and a form with `span_indexed_` in front that returns `(start, end, text)`. `chunk` has no such forms. Use `find_spans` to get the positions of the delimiters.
 
 ```mermaid
 flowchart LR
@@ -105,7 +105,7 @@ flowchart LR
     sent -.-> word
 ```
 
-*Figure: one text enters each family on its own. The dotted arrows show a way to combine them: split a paragraph into sentences, and a sentence into words.*
+*Figure: one text enters each function on its own. The dotted arrows show a way to combine them: split a paragraph into sentences, and a sentence into words.*
 
 ## Next steps
 

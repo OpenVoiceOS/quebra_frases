@@ -101,7 +101,7 @@ Georgian letters count as lowercase, but a Georgian sentence also starts with th
 
 ## Step 4: Check an exclamation mark
 
-After "!", the candidate is rejected when the sentence goes on in lower case. Every other "!" ends a sentence.
+After "!", the candidate is rejected when the sentence goes on in lower case. Every other "!" candidate that Step 2 did not reject ends a sentence.
 
 ```python
 >>> from quebra_frases import sentence_tokenize

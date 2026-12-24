@@ -12,7 +12,7 @@ This page lists every public function of quebra_frases, with its signature and w
 
 ## Import names
 
-`quebra_frases/__init__.py` imports every name from the four modules `tokens`, `list_utils`, `chunks` and `tokenization`, and `__version__` from `version`. Import the functions from the package.
+`quebra_frases/__init__.py` imports every name that does not start with an underscore from the four modules `tokens`, `list_utils`, `chunks` and `tokenization`, and `__version__` from `version`. Import the functions from the package.
 
 The package defines no `__all__`. `from quebra_frases import *` therefore also imports the modules that the submodules import, such as `re`, `itertools` and `unicodedata`. The tables below list only the functions that the package defines.
 
@@ -43,7 +43,7 @@ These functions are in `quebra_frases/chunks.py`.
 | Function | Returns | Page |
 | --- | --- | --- |
 | `chunk(text, delimiters, strip=True)` | list of strings: the text cut at the delimiters, the delimiters included | [Chunks](chunks.md) |
-| `find_spans(text, samples)` | list of `(start, end, sample)` for each sample in the text | [Chunks](chunks.md) |
+| `find_spans(text, samples)` | list of `(start, end, sample)` for each match of a sample in the text | [Chunks](chunks.md) |
 | `chunk_list(some_list, delimiters)` | list of lists: the items between the delimiters | [Chunks](chunks.md) |
 | `get_common_chunks(samples, squash=True)` | set of word runs, or one list per sample | [Comparing samples](comparing-samples.md) |
 | `get_uncommon_chunks(samples, squash=True)` | set of word runs, or one list per sample | [Comparing samples](comparing-samples.md) |

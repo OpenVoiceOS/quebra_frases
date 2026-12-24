@@ -36,7 +36,7 @@ The three functions find the same sentences. They differ only in the shape of ea
 
 ## The whitespace between sentences
 
-The splitter removes the whitespace run between two sentences. The sentences keep all other characters. The spans give the true position of each sentence, also when more than one space separates them.
+The splitter removes the whitespace run between two sentences. It can also remove the whitespace at the end of the text. The sentences keep all other characters. The spans give the true position of each sentence, also when more than one space separates them.
 
 ```python
 >>> from quebra_frases import span_indexed_sentence_tokenize
@@ -54,7 +54,7 @@ Chinese and Japanese write no space after a sentence. The splitter splits after 
 
 ```
 
-Whitespace at the start of the text stays with the first sentence. Whitespace after the last sentence mark is dropped, the same as the whitespace between two sentences.
+Whitespace at the start of the text stays with the first sentence. Whitespace at the end of the text is dropped when it comes directly after a sentence mark that ends a sentence. In other cases it stays in the last sentence, for example after the abbreviation "etc.".
 
 ```python
 >>> from quebra_frases import sentence_tokenize
