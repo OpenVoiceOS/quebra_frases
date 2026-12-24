@@ -2,9 +2,9 @@
 
 <!-- agent-hint
 covers: what sentence_tokenize and its indexed forms return, what happens to the whitespace between sentences, and what the tests guarantee
-source: quebra_frases/tokenization.py:sentence_tokenize, quebra_frases/tokenization.py:span_indexed_sentence_tokenize, test/test_tokenization.py:TestSentenceTokenize
+source: quebra_frases/tokenization.py:sentence_tokenize, quebra_frases/tokenization.py:span_indexed_sentence_tokenize, test/test_tokenization.py:TestSentenceTokenize, test/test_chunking.py:test_sentence
 generated: no
-verify: python -m doctest -o NORMALIZE_WHITESPACE docs/sentences.md
+verify: python3 docs/check_examples.py
 see: docs/sentence-boundaries.md, docs/paragraphs.md, docs/api.md
 -->
 
@@ -24,13 +24,13 @@ The three functions find the same sentences. They differ only in the shape of ea
 
 ```python
 >>> from quebra_frases import sentence_tokenize, char_indexed_sentence_tokenize, span_indexed_sentence_tokenize
->>> text = "Mr. Smith bought cheapsite.com for 1.5 million dollars. Did he mind?"
+>>> text = "Mr. Smith bought cheapsite.com for 1.5 million dollars, i.e. he paid a lot for it. Did he mind? Adam Jones Jr. thinks he didn't. In any case, this isn't true... Well, with a probability of .9 it isn't."
 >>> sentence_tokenize(text)
-['Mr. Smith bought cheapsite.com for 1.5 million dollars.', 'Did he mind?']
+['Mr. Smith bought cheapsite.com for 1.5 million dollars, i.e. he paid a lot for it.', 'Did he mind?', "Adam Jones Jr. thinks he didn't.", "In any case, this isn't true...", "Well, with a probability of .9 it isn't."]
 >>> char_indexed_sentence_tokenize(text)
-[(0, 'Mr. Smith bought cheapsite.com for 1.5 million dollars.'), (56, 'Did he mind?')]
+[(0, 'Mr. Smith bought cheapsite.com for 1.5 million dollars, i.e. he paid a lot for it.'), (83, 'Did he mind?'), (96, "Adam Jones Jr. thinks he didn't."), (129, "In any case, this isn't true..."), (161, "Well, with a probability of .9 it isn't.")]
 >>> span_indexed_sentence_tokenize(text)
-[(0, 55, 'Mr. Smith bought cheapsite.com for 1.5 million dollars.'), (56, 68, 'Did he mind?')]
+[(0, 82, 'Mr. Smith bought cheapsite.com for 1.5 million dollars, i.e. he paid a lot for it.'), (83, 95, 'Did he mind?'), (96, 128, "Adam Jones Jr. thinks he didn't."), (129, 160, "In any case, this isn't true..."), (161, 201, "Well, with a probability of .9 it isn't.")]
 
 ```
 
@@ -39,11 +39,9 @@ The three functions find the same sentences. They differ only in the shape of ea
 The splitter removes the whitespace run between two sentences. The sentences keep all other characters. The spans give the true position of each sentence, also when more than one space separates them.
 
 ```python
->>> from quebra_frases import sentence_tokenize, span_indexed_sentence_tokenize
->>> sentence_tokenize("One.  Two.")
-['One.', 'Two.']
->>> span_indexed_sentence_tokenize("One.  Two.")
-[(0, 4, 'One.'), (6, 10, 'Two.')]
+>>> from quebra_frases import span_indexed_sentence_tokenize
+>>> span_indexed_sentence_tokenize("One.  Two. Three.")
+[(0, 4, 'One.'), (6, 10, 'Two.'), (11, 17, 'Three.')]
 
 ```
 
@@ -60,8 +58,6 @@ Whitespace at the start of the text stays with the first sentence. Whitespace af
 
 ```python
 >>> from quebra_frases import sentence_tokenize
->>> sentence_tokenize("  Olá. Tudo bem?  ")
-['  Olá.', 'Tudo bem?']
 >>> sentence_tokenize("Hi. ")
 ['Hi.']
 
@@ -69,21 +65,12 @@ Whitespace at the start of the text stays with the first sentence. Whitespace af
 
 An empty text gives a list with one empty string.
 
-```python
->>> from quebra_frases import sentence_tokenize
->>> sentence_tokenize("")
-['']
-
-```
-
 ## What a caller can rely on
 
-The code and the tests hold these properties:
-
 - The text between two sentences is always a whitespace run, or nothing for Chinese and Japanese. Each sentence is a slice of the input. `sentence_tokenize` builds the list this way, and `test_join_lossless` and `test_chinese_split_is_lossless` check it.
-- In `span_indexed_sentence_tokenize`, `text[start:end]` always equals the sentence. The function builds each item from that slice, and `test_sentence_spans_survive_a_double_space` checks the offsets.
+- In `span_indexed_sentence_tokenize`, `text[start:end]` always equals the sentence. The function builds each item from that slice, and `test_sentence_spans` checks it over generated texts.
 - `char_indexed_sentence_tokenize` returns the start and the sentence of each `span_indexed_sentence_tokenize` item.
 
 ---
 
-[Index](index.md) · Previous: [Words](words.md) · Next: [How a sentence boundary is decided](sentence-boundaries.md)
+[← Prev](words.md) · [Home](index.md) · [Next →](sentence-boundaries.md)

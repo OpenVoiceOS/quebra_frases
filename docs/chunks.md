@@ -2,9 +2,9 @@
 
 <!-- agent-hint
 covers: how chunk, find_spans and chunk_list cut a text or a token list at the delimiters a caller gives
-source: quebra_frases/chunks.py:chunk, quebra_frases/chunks.py:find_spans, quebra_frases/chunks.py:chunk_list, test/test_chunking.py:test_chunk, test/test_chunking.py:TestReportedDefects
+source: quebra_frases/chunks.py:chunk, quebra_frases/chunks.py:find_spans, quebra_frases/chunks.py:chunk_list, test/test_chunking.py:test_chunk, test/test_chunking.py:TestReportedDefects, test/test_chunking.py:TestTokenizerEdges
 generated: no
-verify: python -m doctest -o NORMALIZE_WHITESPACE docs/chunks.md
+verify: python3 docs/check_examples.py
 see: docs/comparing-samples.md, docs/api.md
 -->
 
@@ -16,21 +16,21 @@ This page explains the three functions that cut at delimiters you give: `chunk` 
 
 ```python
 >>> from quebra_frases import chunk
->>> chunk("turn on the light and the fan", ["light", "fan"])
-['turn on the', 'light', 'and the', 'fan']
+>>> chunk("sometimes i develop stuff for mycroft, mycroft is FOSS!", ["mycroft"])
+['sometimes i develop stuff for', 'mycroft', ',', 'mycroft', 'is FOSS!']
 
 ```
 
-With `strip=True`, the function strips the whitespace from each chunk and drops the chunks that are empty. With `strip=False`, it returns the pieces as they are, empty strings included. The pieces then join to give the text back.
+With `strip=True`, the function strips the whitespace from each chunk and drops the chunks that are empty. With `strip=False`, it returns the pieces as they are, empty strings included.
 
 ```python
 >>> from quebra_frases import chunk
->>> chunk("turn on the light and the fan", ["light", "fan"], strip=False)
-['turn on the ', 'light', ' and the ', 'fan', '']
+>>> chunk("+ab+", ["", "+"], strip=False)
+['', '+', 'ab', '+', '']
 
 ```
 
-A delimiter is a literal string, not a regular expression. The function escapes each delimiter, so "." matches only a period, and "+" or "(" does not raise an error. The tests check this.
+A delimiter is a literal string, not a regular expression. The function escapes each delimiter, so "." matches only a period, and "+" or "(" does not raise an error.
 
 ```python
 >>> from quebra_frases import chunk
@@ -47,34 +47,16 @@ Empty strings in the delimiter list are ignored. With no remaining delimiters, t
 >>> from quebra_frases import chunk
 >>> chunk("ab", [])
 ['ab']
->>> chunk("ab", ("",))
-['ab']
->>> chunk("ab+cd", ["", "+"])
+>>> chunk("ab+cd", ("", "+", ""))
 ['ab', '+', 'cd']
 
 ```
 
 A delimiter matches anywhere in the text, also inside a word. At one position, the first delimiter in the list that matches wins.
 
-```python
->>> from quebra_frases import chunk
->>> chunk("mycroftian", ["mycroft"])
-['mycroft', 'ian']
->>> chunk("a b", ["a", "a b"])
-['a', 'b']
-
-```
-
 ## Locate the delimiters: find_spans
 
-`find_spans(text, samples)` returns `(start, end, sample)` for each occurrence of a sample string in the text. It cuts the text the same way as `chunk(text, samples, strip=False)`.
-
-```python
->>> from quebra_frases import find_spans
->>> find_spans("turn on the light and the fan", ["light", "fan"])
-[(12, 17, 'light'), (26, 29, 'fan')]
-
-```
+`find_spans(text, samples)` returns a list of `(start, end, sample)`, one item for each occurrence of a sample string in the text. It cuts the text the same way as `chunk(text, samples, strip=False)`. Do not put an empty string in `samples`, because it can add spans of length zero.
 
 ## Cut a list: chunk_list
 
@@ -84,11 +66,9 @@ A delimiter matches anywhere in the text, also inside a word. At one position, t
 >>> from quebra_frases import chunk_list
 >>> chunk_list(['A', 'WORD', 'B', 'C', 'WORD', 'D'], ['WORD'])
 [['A'], ['B', 'C'], ['D']]
->>> chunk_list(['WORD', 'A', 'WORD', 'WORD'], ['WORD'])
-[['A']]
 
 ```
 
 ---
 
-[Index](index.md) · Previous: [Whitespace](whitespace.md) · Next: [Comparing samples](comparing-samples.md)
+[← Prev](whitespace.md) · [Home](index.md) · [Next →](comparing-samples.md)

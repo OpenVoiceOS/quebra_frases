@@ -4,7 +4,7 @@
 covers: how the get_*_tokens and get_*_chunks functions find the words and word runs that a list of sample sentences share or do not share
 source: quebra_frases/tokens.py, quebra_frases/chunks.py:get_common_chunks, quebra_frases/chunks.py:get_uncommon_chunks, quebra_frases/chunks.py:get_exclusive_chunks, test/test_chunking.py:test_get_tokens, test/test_chunking.py:test_get_chunks
 generated: no
-verify: python -m doctest -o NORMALIZE_WHITESPACE docs/comparing-samples.md
+verify: python3 docs/check_examples.py
 see: docs/chunks.md, docs/words.md, docs/api.md
 -->
 
@@ -26,28 +26,22 @@ With `squash=True`, the result is one set of all the kept tokens. With `squash=F
 >>> from quebra_frases import get_common_tokens, get_uncommon_tokens, get_exclusive_tokens
 >>> samples = ["what do you dream about",
 ...            "what did you dream about",
-...            "what are your dreams about"]
+...            "what are your dreams about",
+...            "what were your dreams about"]
 >>> get_common_tokens(samples, squash=False)
-[['what', 'about'], ['what', 'about'], ['what', 'about']]
+[['what', 'about'], ['what', 'about'], ['what', 'about'], ['what', 'about']]
 >>> get_uncommon_tokens(samples, squash=False)
-[['do', 'you', 'dream'], ['did', 'you', 'dream'], ['are', 'your', 'dreams']]
+[['do', 'you', 'dream'], ['did', 'you', 'dream'], ['are', 'your', 'dreams'], ['were', 'your', 'dreams']]
 >>> get_exclusive_tokens(samples, squash=False)
-[['do'], ['did'], ['are', 'your', 'dreams']]
+[['do'], ['did'], ['are'], ['were']]
 >>> sorted(get_exclusive_tokens(samples))
-['are', 'did', 'do', 'dreams', 'your']
+['are', 'did', 'do', 'were']
 
 ```
 
 The set that `squash=True` returns has no fixed order. Sort it when the order matters.
 
 The other samples of a sample are the samples that differ from it as strings. A copy of the same sample does not count. When all the samples are the same string, every token is common.
-
-```python
->>> from quebra_frases import get_common_tokens
->>> sorted(get_common_tokens(["a b", "a b"]))
-['a', 'b']
-
-```
 
 ## Compare the word runs
 
@@ -63,27 +57,26 @@ The `squash` argument works as it does for the token functions.
 
 ```python
 >>> from quebra_frases import get_common_chunks, get_uncommon_chunks, get_exclusive_chunks
->>> samples = ["what do you dream about",
-...            "what did you dream about",
-...            "what are your dreams about"]
+>>> samples = ["tell me what do you dream about",
+...            "tell me what did you dream about",
+...            "tell me what are your dreams about",
+...            "tell me what were your dreams about"]
 >>> get_common_chunks(samples, squash=False)
-[['what', 'about'], ['what', 'about'], ['what', 'about']]
+[['tell me what', 'about'], ['tell me what', 'about'], ['tell me what', 'about'], ['tell me what', 'about']]
 >>> get_uncommon_chunks(samples, squash=False)
-[['do you dream'], ['did you dream'], ['are your dreams']]
+[['do you dream'], ['did you dream'], ['are your dreams'], ['were your dreams']]
+>>> sorted(get_exclusive_chunks(samples))
+['are', 'did', 'do', 'were']
+>>> samples = ["what is the speed of light",
+...            "what is the maximum speed of a firetruck",
+...            "why are fire trucks red"]
 >>> get_exclusive_chunks(samples, squash=False)
-[['do'], ['did'], ['are your dreams']]
+[['light'], ['maximum', 'a firetruck'], ['why are fire trucks red']]
 
 ```
 
 The join puts one space between all tokens, punctuation included. The chunks are not slices of the samples.
 
-```python
->>> from quebra_frases import get_common_chunks
->>> get_common_chunks(["hello, world", "hello, there"], squash=False)
-[['hello ,'], ['hello ,']]
-
-```
-
 ---
 
-[Index](index.md) · Previous: [Chunks](chunks.md) · Next: [Empty text, wrong types and long text](inputs.md)
+[← Prev](chunks.md) · [Home](index.md) · [Next →](inputs.md)

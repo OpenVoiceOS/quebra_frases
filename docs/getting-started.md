@@ -1,24 +1,22 @@
 # Getting started
 
 <!-- agent-hint
-covers: install quebra_frases and split one text into words, sentences, paragraphs and chunks
-source: quebra_frases/tokenization.py, quebra_frases/chunks.py, quebra_frases/tokens.py, pyproject.toml
+covers: install quebra_frases and split a text into words, sentences, paragraphs and chunks
+source: quebra_frases/tokenization.py, quebra_frases/chunks.py, quebra_frases/tokens.py, pyproject.toml, test/test_chunking.py, test/test_tokenization.py
 generated: no
-verify: python -m doctest -o NORMALIZE_WHITESPACE docs/getting-started.md
+verify: python3 docs/check_examples.py
 see: docs/words.md, docs/sentences.md, docs/chunks.md
 -->
 
-This page installs quebra_frases and walks through each kind of split once. Each step shows the real output of the code.
+This page installs quebra_frases and shows each kind of split once.
 
 ## Step 1: Install the package
 
-quebra_frases needs Python 3.11 or later. Its only dependency is `regex`.
-
 ```bash
-pip install --pre quebra_frases
+uv pip install --prerelease=allow quebra_frases
 ```
 
-The `--pre` flag installs the latest alpha release. Omit it to install the latest stable release.
+Use `--prerelease=allow`, because release 0.3.7 does not have the word and sentence rules that these pages describe. The only dependency is `regex`.
 
 ## Step 2: Split a text into words
 
@@ -26,8 +24,8 @@ The `--pre` flag installs the latest alpha release. Omit it to install the lates
 
 ```python
 >>> from quebra_frases import word_tokenize
->>> word_tokenize("O Pedro pagou 2,50 € às 14:30. Ótimo!")
-['O', 'Pedro', 'pagou', '2,50', '€', 'às', '14:30', '.', 'Ótimo', '!']
+>>> word_tokenize("O Dr. Silva pagou 2,50 € às 14:30. Custa $5, ou 20%! #FF0000 — fim")
+['O', 'Dr', '.', 'Silva', 'pagou', '2,50', '€', 'às', '14:30', '.', 'Custa', '$', '5', ',', 'ou', '20', '%', '!', '#', 'FF0000', '—', 'fim']
 
 ```
 
@@ -35,19 +33,19 @@ To get the position of each token in the text, use `span_indexed_word_tokenize`.
 
 ```python
 >>> from quebra_frases import span_indexed_word_tokenize
->>> span_indexed_word_tokenize("Olá, mundo!")
-[(0, 3, 'Olá'), (3, 4, ','), (5, 10, 'mundo'), (10, 11, '!')]
+>>> span_indexed_word_tokenize("नमस्ते दुनिया")
+[(0, 6, 'नमस्ते'), (7, 13, 'दुनिया')]
 
 ```
 
 ## Step 3: Split a text into sentences
 
-`sentence_tokenize` does not split after an abbreviation such as "Mr." or inside a number such as "1.5".
+`sentence_tokenize` does not split after an abbreviation such as "Dr." or "Sr.".
 
 ```python
 >>> from quebra_frases import sentence_tokenize
->>> sentence_tokenize("Mr. Smith bought cheapsite.com for 1.5 million dollars. Did he mind?")
-['Mr. Smith bought cheapsite.com for 1.5 million dollars.', 'Did he mind?']
+>>> sentence_tokenize("Dr. Who arrived. He left.")
+['Dr. Who arrived.', 'He left.']
 
 ```
 
@@ -59,8 +57,8 @@ To get the position of each token in the text, use `span_indexed_word_tokenize`.
 
 ```python
 >>> from quebra_frases import paragraph_tokenize
->>> paragraph_tokenize("First paragraph.\nStill first.\n\nSecond paragraph.")
-['First paragraph.\nStill first.\n\n', 'Second paragraph.']
+>>> paragraph_tokenize("\nfirst\n\nsecond")
+['first\n\n', 'second']
 
 ```
 
@@ -70,8 +68,8 @@ To get the position of each token in the text, use `span_indexed_word_tokenize`.
 
 ```python
 >>> from quebra_frases import chunk
->>> chunk("turn on the light and the fan", ["light", "fan"])
-['turn on the', 'light', 'and the', 'fan']
+>>> chunk("sometimes i develop stuff for mycroft, mycroft is FOSS!", ["mycroft"])
+['sometimes i develop stuff for', 'mycroft', ',', 'mycroft', 'is FOSS!']
 
 ```
 
@@ -83,17 +81,18 @@ To get the position of each token in the text, use `span_indexed_word_tokenize`.
 >>> from quebra_frases import get_common_chunks, get_exclusive_chunks
 >>> samples = ["tell me what do you dream about",
 ...            "tell me what did you dream about",
-...            "tell me what are your dreams about"]
+...            "tell me what are your dreams about",
+...            "tell me what were your dreams about"]
 >>> sorted(get_common_chunks(samples))
 ['about', 'tell me what']
 >>> sorted(get_exclusive_chunks(samples))
-['are your dreams', 'did', 'do']
+['are', 'did', 'do', 'were']
 
 ```
 
 ## Which split to use
 
-The functions form families. Each family has a plain form, a form with `char_indexed_` in front that returns `(start, text)`, and a form with `span_indexed_` in front that returns `(start, end, text)`.
+The functions form families. A family has a plain form, a form with `char_indexed_` in front that returns `(start, text)`, and a form with `span_indexed_` in front that returns `(start, end, text)`.
 
 ```mermaid
 flowchart LR
@@ -114,4 +113,4 @@ Each family of functions has its own page. Start with [Words](words.md), or go t
 
 ---
 
-[Index](index.md) · Previous: [Index](index.md) · Next: [Words](words.md)
+[Home](index.md) · [Next →](words.md)
