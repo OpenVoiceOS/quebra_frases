@@ -67,7 +67,7 @@ Chinese and Japanese put no space after a sentence. After the marks `。｡！�
 
 ```
 
-A mark that a quote or bracket follows directly, with no space between them, is not a candidate. The marks of Chinese and Japanese are the exception. For example, `He said "Stop." Then he left.` stays one sentence.
+A mark that a closing quote or bracket follows directly, with no space between them, is not a candidate. For example, `He said "Stop." Then he left.` stays one sentence. After a Chinese or Japanese mark, a closing quote or bracket is allowed, but only when the next sentence follows it with no space. `「はい。」彼は答えた。` splits. The same text with a space after `」` stays one sentence.
 
 ## Step 2: Keep a spaced closing mark with its sentence
 

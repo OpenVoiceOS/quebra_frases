@@ -6,7 +6,7 @@ quebra_frases splits text into words, sentences, paragraphs and chunks, with the
 
 | Path | What it holds |
 | --- | --- |
-| `quebra_frases/tokenization.py` | The word, sentence, paragraph and whitespace splitters. The abbreviation, unit and vowel lists, with their sources. |
+| `quebra_frases/tokenization.py` | The word, sentence, paragraph and whitespace splitters. The abbreviation, unit and vowel lists, with the sources of the unit and vowel lists. |
 | `quebra_frases/chunks.py` | `chunk`, `chunk_list`, `find_spans` and the `get_*_chunks` functions |
 | `quebra_frases/tokens.py` | The `get_*_tokens` functions |
 | `quebra_frases/list_utils.py` | `flatten` |

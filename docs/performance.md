@@ -16,7 +16,7 @@ The figure times four splitters on texts of 1,000 to 1,000,000 characters. The t
 
 ![Lines on a log-log scale of the median milliseconds for texts of 1,000 to 1,000,000 characters. At 1,000 characters: sentence 0.27, word 0.2, empty_space 0.057, paragraph 0.0075. At 1,000,000 characters: sentence 258, word 192, empty_space 83.4, paragraph 7.27.](figures/timing-by-length.svg)
 
-*Figure: the median of 5 runs for each splitter. Each line rises by about a factor of 10 for each factor of 10 in length, so the cost for each character stays about the same.*
+*Figure: the median of 5 runs for each splitter. For each factor of 10 in length, the time rises by a factor of about 7 to 14. Over the full range the length grows 1,000 times. The time of the sentence, word and paragraph splitters grows a little less than 1,000 times, and the time of empty_space grows about 1,460 times.*
 
 `scripts/docs_figures.py` makes this figure from `docs/figures/timings.tsv`.
 

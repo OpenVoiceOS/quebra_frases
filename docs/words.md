@@ -39,7 +39,7 @@ The end offset is exclusive, so `text[start:end]` gives the token back.
 The tokenizer tries four patterns at each position, in this order. The first pattern that matches gives the token.
 
 1. A number with a separator inside it. It has an optional minus sign, digits, and then one or more groups of a separator and digits. The separators are `,`, `.`, `:`, `/`, the Arabic decimal separator U+066B and the Arabic thousands separator U+066C. The number ends on a digit, so a separator at the end is a token of its own.
-2. A dotted abbreviation such as "i.e.". It is letters with a period inside them and a period at the end.
+2. A dotted run such as "i.e.". It is one or more groups of a period and letters, and then a final period. Letters can come before the first period. The pattern does not know abbreviations, so a name such as "site.com." at the end of a sentence is also one token, with its last period. After a word with a hyphen, the run starts at the first period: "my-site.com." gives "my-site" and ".com.".
 3. A word. It is a run of letters, combining marks, number characters, ASCII apostrophes and hyphens. The zero-width non-joiner and the zero-width joiner (U+200C, U+200D) stay inside the word, because Persian and Indic words contain them.
 4. Any other character that is not whitespace. A punctuation mark, a currency sign or a symbol is a token of its own.
 

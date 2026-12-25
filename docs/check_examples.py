@@ -236,10 +236,22 @@ def check_timings(pages):
         wanted = f"At {length:,} characters: {values}."
         if wanted not in pages["performance.md"]:
             errors.append(f"performance.md: the figure text must say: {wanted}")
+    steps = [data[name, length * 10] / data[name, length]
+             for name, length in data if (name, length * 10) in data]
+    grows = {n: data[n + "_tokenize", 1_000_000] / data[n + "_tokenize", 1_000] for n in names}
+    wanted = f"the time rises by a factor of about {min(steps):.0f} to {max(steps):.0f}."
+    if wanted not in pages["performance.md"]:
+        errors.append(f"performance.md: the caption must say: {wanted}")
+    wanted = f"the time of empty_space grows about {round(grows['empty_space'], -1):,.0f} times."
+    if wanted not in pages["performance.md"]:
+        errors.append(f"performance.md: the caption must say: {wanted}")
+    for name in ("sentence", "word", "paragraph"):
+        if not 900 <= grows[name] < 1000:
+            errors.append(f"performance.md: {name} grows {grows[name]:.0f} times, not a little less than 1,000")
     headline = f"the sentence splitter takes {data['sentence_tokenize', 1_000_000]:.3g} ms"
     if headline not in pages["index.md"]:
         errors.append(f"index.md: the headline must say: {headline}")
-    print(f"compared the figure text and the headline with {len(data)} timings")
+    print(f"compared the figure text, the caption and the headline with {len(data)} timings")
 
 
 def check_index(pages):
