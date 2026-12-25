@@ -6,44 +6,42 @@ quebra_frases splits text into words, sentences, paragraphs and chunks, with the
 
 | Path | What it holds |
 | --- | --- |
-| `quebra_frases/tokenization.py` | The word, sentence, paragraph and whitespace splitters. The abbreviation, unit and vowel lists, with their sources. |
-| `quebra_frases/chunks.py` | The functions `chunk`, `chunk_list`, `find_spans` and the `get_*_chunks` functions |
-| `quebra_frases/tokens.py` | the `get_*_tokens` functions |
+| `quebra_frases/tokenization.py` | The word, sentence, paragraph and whitespace splitters. The abbreviation, unit and vowel lists, with the sources of the unit and vowel lists. |
+| `quebra_frases/chunks.py` | `chunk`, `chunk_list`, `find_spans` and the `get_*_chunks` functions |
+| `quebra_frases/tokens.py` | The `get_*_tokens` functions |
 | `quebra_frases/list_utils.py` | `flatten` |
 | `quebra_frases/version.py` | The version. The release process rewrites the version block. |
-| `test/` | the unittest suite, run with pytest |
-| `scripts/docs_figures.py` | Writes the SVG figure of `docs/figures/`, and with `--measure` the timings that it draws |
-| `examples/` | five scripts that run each kind of split |
+| `test/` | The test suite |
+| `examples/` | Five scripts that run each kind of split |
+| `scripts/docs_figures.py` | Writes the SVG figure in `docs/figures/`, and with `--measure` the timings that it draws |
 | `docs/` | The user documentation. `docs/index.md` gives the reading order. |
+| `docs/check_examples.py` | Compares the README and `docs/` with the source and the tests |
+| `readme.md` | The README. `pyproject.toml` names it in lower case. |
 
 ## Setup and test
 
 ```bash
 uv venv .venv
-VIRTUAL_ENV=.venv uv pip install --prerelease=allow -e '.[test]'
+uv pip install --python .venv/bin/python --prerelease=allow -e '.[test]'
 .venv/bin/python -m pytest test
 ```
 
-CI runs the same suite on Python 3.11, 3.12, 3.13 and 3.14 (`.github/workflows/build_tests.yml`).
+`.github/workflows/build_tests.yml` runs the tests in `test/` with the `test` extra, on the Python versions that the file lists. `.github/workflows/license_check.yml` checks the licenses of the dependencies. The repository has no lint workflow.
 
-## Rules the code and the tests hold
+A merged pull request into `dev` publishes an alpha (`release_workflow.yml`), except when it changes only documentation pages and images. A push to `master` publishes a stable release (`publish_stable.yml`).
 
-- Every character that is not whitespace is in exactly one word token. No token holds whitespace. `TestWordTokenizeCoverage` checks both over sentences in many scripts, and the first over every code point. See [docs/words.md](docs/words.md).
-- `sentence_tokenize` removes only the whitespace between sentences. `test_join_lossless` and `test_chinese_split_is_lossless` check it. See [docs/sentences.md](docs/sentences.md).
-- The module docstring of `tokenization.py` names the source of each unit symbol. Its comments give the reason for the vowel letters and the capital abbreviations. [docs/sentence-boundaries.md](docs/sentence-boundaries.md) repeats those lists and sources. Change the page together with the code.
-- A `chunk` delimiter is a literal string, not a pattern. `TestReportedDefects` checks it. See [docs/chunks.md](docs/chunks.md).
-- Do not edit the version block in `quebra_frases/version.py` by hand. The release process rewrites it.
-- The package supports Python 3.11 and later (`requires-python` in `pyproject.toml`).
+## Rules the tests enforce
 
-## Checks before a push
+- Every character that is not whitespace is in exactly one word token (`TestWordTokenizeCoverage`, over every code point except the surrogates).
+- The span functions return slices of the input, in order, with only whitespace between them (`test/test_span_invariants.py`).
+- `sentence_tokenize` removes only whitespace, between sentences or after the last one (`test_join_lossless`, `test_chinese_split_is_lossless`, `test_sentence_spans`).
+- A `chunk` delimiter is a literal string, not a pattern (`TestReportedDefects`).
+- `flatten` raises `ValueError` on a list that contains itself (`test_flatten_rejects_cycles`).
+- The letters in `_VOWELS` do not include the consonant letters that have a vowel name (`test_consonant_letters_with_vowel_names_are_not_vowels`).
 
-Run the test suite, then the `verify` command of each page you changed. Each page holds it in the `agent-hint` comment under its title. Most pages verify with doctest:
+## Docs
 
-```bash
-.venv/bin/python -m pytest test
-for f in readme.md docs/*.md; do [ "$f" = docs/index.md ] || .venv/bin/python -m doctest -o NORMALIZE_WHITESPACE "$f" || echo "FAIL $f"; done
-```
-
-`docs/figures/timing-by-length.svg` comes from `docs/figures/timings.tsv`. After a docs change, run `python scripts/docs_figures.py --check`.
-
-`docs/index.md` and `docs/api.md` have extra checks: the index table must list every page, and the API tables must list every public function with its exact signature.
+- Run `python3 docs/check_examples.py` after a change to the code, the tests or the docs. It needs no install. No workflow runs it.
+- Each `>>>` example in the README and `docs/` must repeat a call and a result that a test asserts. To add an example, add the test first.
+- [docs/sentence-boundaries.md](docs/sentence-boundaries.md) repeats the abbreviation and unit lists of `tokenization.py`. Change the page together with the code.
+- Do not edit the version block in `quebra_frases/version.py` by hand.

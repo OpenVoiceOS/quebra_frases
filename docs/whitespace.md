@@ -2,9 +2,9 @@
 
 <!-- agent-hint
 covers: the functions that split on whitespace runs and the function that returns the whitespace runs
-source: quebra_frases/tokenization.py:span_indexed_empty_space_tokenize, quebra_frases/tokenization.py:get_empty_spans, test/test_chunking.py:test_empty, test/test_chunking.py:TestReportedDefects
+source: quebra_frases/tokenization.py:span_indexed_empty_space_tokenize, quebra_frases/tokenization.py:get_empty_spans, test/test_chunking.py:test_empty, test/test_chunking.py:TestReportedDefects, test/test_span_invariants.py:test_empty_space_spans
 generated: no
-verify: python -m doctest -o NORMALIZE_WHITESPACE docs/whitespace.md
+verify: python3 docs/check_examples.py
 see: docs/words.md, docs/paragraphs.md, docs/api.md
 -->
 
@@ -20,55 +20,33 @@ The three functions find the same pieces: the runs of characters that are not wh
 | `char_indexed_empty_space_tokenize(input_string)` | `(start, piece)` |
 | `span_indexed_empty_space_tokenize(input_string)` | `(start, end, piece)` |
 
-A whitespace run of any width and any mix of spaces, tabs and line breaks separates two pieces. The pieces are the same as those of `str.split()` with no argument. A one-character piece stays, and no piece holds whitespace.
+A whitespace run of any width and any mix of spaces, tabs and line breaks separates two pieces. The pieces are the same as those of `str.split()` with no argument, and `test_empty_space_spans` checks this. No piece holds whitespace, and punctuation stays in the piece, unlike in [Words](words.md). The end offset is exclusive, so `text[start:end]` gives the piece back.
 
 ```python
 >>> from quebra_frases import empty_space_tokenize, char_indexed_empty_space_tokenize, span_indexed_empty_space_tokenize
->>> text = "isto   tem \t vários espaços"
+>>> text = "this is a   string with  many \t spaces and \n\r\t\r stuff"
 >>> empty_space_tokenize(text)
-['isto', 'tem', 'vários', 'espaços']
+['this', 'is', 'a', 'string', 'with', 'many', 'spaces', 'and', 'stuff']
 >>> char_indexed_empty_space_tokenize(text)
-[(0, 'isto'), (7, 'tem'), (13, 'vários'), (20, 'espaços')]
+[(0, 'this'), (5, 'is'), (8, 'a'), (12, 'string'), (19, 'with'), (25, 'many'), (32, 'spaces'), (39, 'and'), (48, 'stuff')]
 >>> span_indexed_empty_space_tokenize(text)
-[(0, 4, 'isto'), (7, 10, 'tem'), (13, 19, 'vários'), (20, 27, 'espaços')]
-
-```
-
-Punctuation stays in the piece, unlike in [Words](words.md).
-
-```python
->>> from quebra_frases import empty_space_tokenize
->>> empty_space_tokenize("Olá, mundo!")
-['Olá,', 'mundo!']
-
-```
-
-The end offset is exclusive, so `text[start:end]` gives the piece back.
-
-```python
->>> from quebra_frases import empty_space_tokenize, span_indexed_empty_space_tokenize
->>> empty_space_tokenize("a b")
-['a', 'b']
->>> empty_space_tokenize("a b") == "a b".split()
-True
->>> span_indexed_empty_space_tokenize("ab ")
-[(0, 2, 'ab')]
+[(0, 4, 'this'), (5, 7, 'is'), (8, 9, 'a'), (12, 18, 'string'), (19, 23, 'with'), (25, 29, 'many'), (32, 38, 'spaces'), (39, 42, 'and'), (48, 53, 'stuff')]
 
 ```
 
 ## Get the whitespace runs
 
-`get_empty_spans(input_string)` returns each whitespace run as `(start, end, run)`. The end offset is exclusive, so `text[start:end]` gives the run back. The tests check a run at the start of the text and a run at the end of the text.
+`get_empty_spans(input_string)` returns each whitespace run as `(start, end, run)`. The end offset is exclusive, so `text[start:end]` gives the run back.
 
 ```python
 >>> from quebra_frases import get_empty_spans
->>> get_empty_spans("isto   tem \t vários espaços")
-[(4, 7, '   '), (10, 13, ' \t '), (19, 20, ' ')]
->>> get_empty_spans("  a  ")
-[(0, 2, '  '), (3, 5, '  ')]
+>>> get_empty_spans("hello  world  ")
+[(5, 7, '  '), (12, 14, '  ')]
+>>> get_empty_spans("  a")
+[(0, 2, '  ')]
 
 ```
 
 ---
 
-[Index](index.md) · Previous: [Paragraphs](paragraphs.md) · Next: [Chunks](chunks.md)
+[← Prev](paragraphs.md) · [Home](index.md) · [Next →](chunks.md)

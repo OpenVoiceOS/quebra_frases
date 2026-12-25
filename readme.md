@@ -1,41 +1,54 @@
 # quebra_frases
 
 <!-- agent-hint
-covers: what quebra_frases does, how to install it, and a quickstart that runs on a clean install
-source: quebra_frases/tokenization.py, quebra_frases/chunks.py, pyproject.toml
+covers: what quebra_frases does, how to install it, and one example of each main kind of split
+source: quebra_frases/tokenization.py, quebra_frases/chunks.py, quebra_frases/tokens.py, pyproject.toml, test/
 generated: no
-verify: python -m doctest -o NORMALIZE_WHITESPACE readme.md
-see: docs/index.md, docs/getting-started.md, AGENTS.md
+verify: python3 docs/check_examples.py
+see: docs/index.md, AGENTS.md
 -->
 
-quebra_frases splits text into words, sentences, paragraphs and chunks. Each splitter also has a form that returns the character offsets of each piece. The sentence splitter knows abbreviations, initials, unit symbols and ordinals, and it splits scripts that write no space between sentences.
+quebra_frases is a Python library that splits text into words, sentences, paragraphs and chunks. The word, sentence, paragraph and whitespace splitters also return the character offsets of each piece. The sentence splitter knows abbreviations, initials, unit symbols and ordinals. It also splits Chinese and Japanese text, which puts no space between sentences.
 
-## Quickstart
+## Install
 
 ```bash
-pip install --pre quebra_frases
+uv pip install --prerelease=allow quebra_frases
 ```
+
+Use `--prerelease=allow`, because release 0.3.7 does not have the word and sentence rules that these pages describe. The only dependency is `regex`.
+
+## Example
 
 ```python
 >>> from quebra_frases import word_tokenize, sentence_tokenize, chunk
->>> word_tokenize("O Pedro pagou 2,50 € às 14:30.")
-['O', 'Pedro', 'pagou', '2,50', '€', 'às', '14:30', '.']
->>> sentence_tokenize("Mr. Smith paid 1.5 million. Did he mind?")
-['Mr. Smith paid 1.5 million.', 'Did he mind?']
->>> chunk("turn on the light and the fan", ["light", "fan"])
-['turn on the', 'light', 'and the', 'fan']
+>>> word_tokenize("on 11/11/2023 at 13:00")
+['on', '11/11/2023', 'at', '13:00']
+>>> sentence_tokenize("D. Afonso reinou de 1139 a 1185. Sr. Silva chegou às 16:30.")
+['D. Afonso reinou de 1139 a 1185.', 'Sr. Silva chegou às 16:30.']
+>>> chunk("sometimes i develop stuff for mycroft, mycroft is FOSS!", ["mycroft"])
+['sometimes i develop stuff for', 'mycroft', ',', 'mycroft', 'is FOSS!']
 
 ```
 
-The package needs Python 3.11 or later, and its only dependency is `regex`. The `--pre` flag installs the latest alpha release.
-
 ## Documentation
 
-Start with [Getting started](docs/getting-started.md). The [documentation index](docs/index.md) lists every page in reading order, and the [API reference](docs/api.md) lists every public function.
+| Page | What you get there |
+| --- | --- |
+| [Getting started](docs/getting-started.md) | One run of each kind of split, step by step |
+| [Words](docs/words.md) | What one word token is |
+| [Sentences](docs/sentences.md) | The sentence functions and their output |
+| [How a sentence boundary is decided](docs/sentence-boundaries.md) | The rules, the lists, their sources and the limits |
+| [Paragraphs](docs/paragraphs.md) | The split at blank lines |
+| [Whitespace](docs/whitespace.md) | The split at whitespace runs |
+| [Chunks](docs/chunks.md) | The cut at your own delimiters |
+| [Comparing samples](docs/comparing-samples.md) | The words that sample sentences share or do not share |
+| [Empty text, wrong types and long text](docs/inputs.md) | The results for input at the edges |
+| [Performance](docs/performance.md) | Measured times by text length |
+| [API reference](docs/api.md) | Every public function and its signature |
+| [quebra_frases in the OVOS technical manual](https://openvoiceos.github.io/beta-technical-manual/quebra-frases/) | The library as one part of OpenVoiceOS |
 
-The [performance page](docs/performance.md) shows the time of each splitter by text length, and the [inputs page](docs/inputs.md) shows what happens with empty text and with a value that is not a string.
-
-The `examples/` folder holds five scripts that you can run: word tokens, sentences and paragraphs, whitespace spans, chunking, and sample comparison.
+The `examples/` folder holds five scripts: word tokens, sentences and paragraphs, whitespace spans, chunking, and sample comparison.
 
 ## License
 
