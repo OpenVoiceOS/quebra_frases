@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.3.8a12](https://github.com/OpenVoiceOS/quebra_frases/tree/0.3.8a12) (2026-12-25)
+
+[Full Changelog](https://github.com/OpenVoiceOS/quebra_frases/compare/0.3.8a11...0.3.8a12)
+
+**Merged pull requests:**
+
+- docs: rewrite the README and add a docs folder [\#55](https://github.com/OpenVoiceOS/quebra_frases/pull/55) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- ci: publish the alpha when a fork pull request is merged [\#53](https://github.com/OpenVoiceOS/quebra_frases/pull/53) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.3.8a11](https://github.com/OpenVoiceOS/quebra_frases/tree/0.3.8a11) (2026-12-22)
 
 [Full Changelog](https://github.com/OpenVoiceOS/quebra_frases/compare/0.3.8a10...0.3.8a11)
