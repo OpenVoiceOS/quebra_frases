@@ -1,13 +1,21 @@
-
-
 def flatten(some_list, tuples=True):
-    _flatten = lambda l: [item for sublist in l for item in sublist]
-    if tuples:
-        while any(isinstance(x, list) or isinstance(x, tuple)
-                  for x in some_list):
-            some_list = _flatten(some_list)
-    else:
-        while any(isinstance(x, list) for x in some_list):
-            some_list = _flatten(some_list)
-    return some_list
-
+    # only lists (and tuples, unless tuples=False) are expanded; a string
+    # or any other item stays whole at every depth
+    nested = (list, tuple) if tuples else list
+    flat = []
+    active = {id(some_list)}
+    stack = [(some_list, iter(some_list))]
+    while stack:
+        container, iterator = stack[-1]
+        for item in iterator:
+            if isinstance(item, nested):
+                if id(item) in active:
+                    raise ValueError("Cannot flatten a cyclic list")
+                active.add(id(item))
+                stack.append((item, iter(item)))
+                break
+            flat.append(item)
+        else:
+            active.remove(id(container))
+            stack.pop()
+    return flat
